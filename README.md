@@ -45,7 +45,7 @@ Draft a bilingual quote:
 ```bash
 curl -s -X POST https://tarifa.listingrail.com/api/v1/quote \
   -H 'Content-Type: application/json' \
-  -d '{"state":"TX","trade":"limpieza-residencial","language":"bilingual","quantity":3,"client_name":"Ana Lopez"}'
+  -d '{"state":"TX","trade":"limpieza-residencial","language":"bilingual","quantity":3}'
 ```
 
 Bundled CLI (Python 3.9+ standard library only):
@@ -55,7 +55,7 @@ python3 skills/tarifaoficio/scripts/tarifaoficio.py trades
 python3 skills/tarifaoficio/scripts/tarifaoficio.py states
 python3 skills/tarifaoficio/scripts/tarifaoficio.py price --state TX --trade limpieza-residencial --metro Austin --quantity 3
 python3 skills/tarifaoficio/scripts/tarifaoficio.py compare --trade handyman --states TX,CA,FL
-python3 skills/tarifaoficio/scripts/tarifaoficio.py quote --state TX --trade limpieza-residencial --language bilingual --client-name "Ana Lopez"
+python3 skills/tarifaoficio/scripts/tarifaoficio.py quote --state TX --trade limpieza-residencial --language bilingual
 python3 skills/tarifaoficio/scripts/tarifaoficio.py price --state TX --trade limpieza-residencial --dry-run
 ```
 
@@ -97,6 +97,7 @@ A price response includes `pricing.recommended_low_usd`, `recommended_mid_usd`, 
 - `profit_margin_pct` is documented as 5 to 45 (default 20), but REST accepts 2 or 60 without clamping. Stay within 5 to 45.
 - `/api/v1/compare` keeps only the first 10 states when given 11 or more.
 - `POST /api/v1/quote` returns quote text and a PDF builder link, not a PDF. `POST /api/pdf` returns PDF bytes and enforces 1 free watermarked PDF per browser cookie (`HTTP 402 FREE_LIMIT_REACHED` after that).
+- The skill only drafts documents. It never sends messages, moves money or invents client or business names. Pass `client_name` or `business_name` only from user input.
 - MCP JSON-RPC errors return HTTP 200 with an `error` object; an unknown tool uses code `-32602`.
 - Estimates are advisory, not legal, tax or accounting advice. This is not an import or export tariff API and is not affiliated with BLS or BEA.
 

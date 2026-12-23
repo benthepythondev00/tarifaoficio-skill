@@ -21,6 +21,7 @@
 - Price: `GET /api/v1/price?state=TX&trade=limpieza-residencial&metro=Austin&quantity=3`. Optional `service_level`, `frequency`, `addons`, `profit_margin_pct` (keep 5 to 45).
 - Compare: `GET /api/v1/compare?trade=handyman&states=TX,CA,FL` returns up to 10 states.
 - Quote: `POST /api/v1/quote` with `{state, trade, language}` where `language` is `en`, `es` or `bilingual`. Processed in memory, not stored.
+- The skill only drafts documents. It never sends messages, moves money or invents client or business names.
 - PDF: `POST /api/pdf` returns PDF bytes; the free quota is 1 watermarked PDF per browser cookie. Return `next_step.pdf_quote_builder_url` from the quote response instead.
 - MCP tools: `list_trades_and_states`, `calculate_trade_price`, `generate_bilingual_quote_draft`, `compare_state_rates`.
 - Plans checked live 2026-12-23: MCP tools `$0`, 1 free watermarked PDF, Pro `$19/mo` or `$149/yr`, 0% invoice fee on Zelle, Venmo and Cash App.

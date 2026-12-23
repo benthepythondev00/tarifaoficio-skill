@@ -279,8 +279,8 @@ class ExampleTests(unittest.TestCase):
         self.assertEqual(quote["language"], "bilingual")
         self.assertEqual(quote["recommended_mid_usd"], 265)
         self.assertEqual(quote["recommended_range_usd"], [235, 305])
-        self.assertIn("Ana Lopez", quote["quote_text"])
-        self.assertIn("Limpieza Clara LLC", quote["quote_text"])
+        self.assertIn("Homeowner", quote["quote_text"])
+        self.assertIn("Your Service Business", quote["quote_text"])
         self.assertIn("Zelle", " ".join(quote["payment_methods_supported"]))
         self.assertEqual(
             quote["next_step"]["pdf_quote_builder_url"],

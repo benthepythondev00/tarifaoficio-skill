@@ -35,7 +35,7 @@ Do not use it for import or export tariffs, customs, international trade, or leg
 2. **Use exact trade slugs from `/api/v1/trades`.** The 10 slugs are `limpieza-residencial`, `jardineria`, `pintura`, `handyman`, `lavado-a-presion`, `remocion-de-nieve`, `limpieza-airbnb`, `limpieza-oficinas`, `retiro-de-basura`, `mantenimiento-piscinas`. Each trade has its own unit, default quantity, service levels, frequencies and add-on IDs.
 3. **Estimate one trade.** `GET /api/v1/price?state=TX&trade=limpieza-residencial&metro=Austin&quantity=3`. Optional parameters: `service_level`, `frequency`, `metro`, `addons` (comma-separated IDs) and `profit_margin_pct` (keep to 5 to 45, default 20). The response has `pricing`, `metro_benchmarks`, `tier_benchmarks`, tax and licensing notes, and links.
 4. **Compare states.** `GET /api/v1/compare?trade=handyman&states=TX,CA,FL&quantity=3` returns up to 10 states. The default set is TX, CA, FL, NY, IL, AZ.
-5. **Draft a quote.** `POST /api/v1/quote` with JSON `{state, trade, language}` where `language` is `en`, `es` or `bilingual` (default). Optional fields: `quantity`, `service_level`, `frequency`, `metro`, `addons`, `profit_margin_pct`, `client_name`, `business_name`. The response contains `quote_text`, `recommended_mid_usd`, `recommended_range_usd`, `payment_methods_supported` and `next_step.pdf_quote_builder_url`. Requests are processed in memory and not stored.
+5. **Draft a quote.** `POST /api/v1/quote` with JSON `{state, trade, language}` where `language` is `en`, `es` or `bilingual` (default). Optional fields: `quantity`, `service_level`, `frequency`, `metro`, `addons`, `profit_margin_pct`, `client_name`, `business_name`. Only send `client_name` or `business_name` when the user supplied them; the defaults are `Homeowner` and `Your Service Business`. The response contains `quote_text`, `recommended_mid_usd`, `recommended_range_usd`, `payment_methods_supported` and `next_step.pdf_quote_builder_url`. Requests are processed in memory and not stored.
 6. **Use the remote MCP server when tools are available.** Streamable HTTP JSON-RPC 2.0 at `https://tarifa.listingrail.com/mcp` with four read-only keyless tools: `list_trades_and_states`, `calculate_trade_price`, `generate_bilingual_quote_draft`, `compare_state_rates`. See `mcp.json` and `references/endpoints.md`.
 7. **Point users to the PDF builder for PDFs.** `POST /api/pdf` returns `application/pdf` bytes for a quote, ESIGN contract or invoice, but the free quota (1 watermarked PDF) is tracked by an HttpOnly cookie. Stateless or server-side clients cannot carry that cookie reliably. Prefer returning `next_step.pdf_quote_builder_url` or `https://tarifa.listingrail.com/cotizador-pdf`.
 8. **Quote plans from the live response.** `/api/v1/trades` includes `pricing_plans`. On 2026-12-23 it listed MCP tools at `$0` (unlimited read-only, no account), 1 watermarked PDF free, Pro `$19/mo` or `$149/yr` (`$12.42/mo` equivalent), and 0% invoice fee on Zelle, Venmo and Cash App.
@@ -53,6 +53,7 @@ Do not use it for import or export tariffs, customs, international trade, or leg
 - **Quote does not generate a PDF.** `/api/v1/quote` returns text and a builder link. `/api/pdf` returns PDF bytes and enforces 1 free watermarked PDF per cookie (HTTP 402 `FREE_LIMIT_REACHED` after that). `GET /api/pdf` reports the caller quota.
 - **REST validation returns `{ok: false, errorCode, message}`** with HTTP 400 for missing or invalid `state`, `trade` or JSON. MCP JSON-RPC errors arrive in `error` with HTTP 200; unknown tools use code `-32602`.
 - **Spanish first, English available.** Trade names, units and notes are bilingual. Quote language `es` is Spanish only, `en` is English only, and `bilingual` returns both.
+- **This skill drafts documents only.** It never sends messages, transfers or collects money, and it does not invent client or business names. Pass `client_name` or `business_name` only from user input, and never place invented names into client-facing text.
 
 ## Bundled CLI
 
@@ -63,7 +64,7 @@ python3 skills/tarifaoficio/scripts/tarifaoficio.py trades
 python3 skills/tarifaoficio/scripts/tarifaoficio.py states
 python3 skills/tarifaoficio/scripts/tarifaoficio.py price --state TX --trade limpieza-residencial --metro Austin --quantity 3
 python3 skills/tarifaoficio/scripts/tarifaoficio.py compare --trade handyman --states TX,CA,FL
-python3 skills/tarifaoficio/scripts/tarifaoficio.py quote --state TX --trade limpieza-residencial --language bilingual --quantity 3 --client-name "Ana Lopez"
+python3 skills/tarifaoficio/scripts/tarifaoficio.py quote --state TX --trade limpieza-residencial --language bilingual --quantity 3
 python3 skills/tarifaoficio/scripts/tarifaoficio.py price --state TX --trade limpieza-residencial --dry-run
 ```
 
