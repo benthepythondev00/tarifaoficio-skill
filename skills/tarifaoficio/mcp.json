@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tarifaoficio": {
+      "type": "http",
+      "url": "https://tarifa.listingrail.com/mcp"
+    }
+  }
+}

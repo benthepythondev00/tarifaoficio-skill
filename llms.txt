@@ -1,0 +1,28 @@
+# TarifaOficio USA Agent Skill
+
+> Portable Agent Skill (SKILL.md), zero-dependency Python CLI and remote MCP starter for US home-service pricing across 50 states and 10 trades, with English, Spanish and bilingual quote drafts.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/tarifaoficio-skill --skill tarifaoficio -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/tarifaoficio-skill/main/skills/tarifaoficio/SKILL.md
+- Product: https://tarifa.listingrail.com
+- Pro plan: https://tarifa.listingrail.com/pro
+- OpenAPI 3.1: https://tarifa.listingrail.com/openapi.json
+- MCP endpoint: https://tarifa.listingrail.com/mcp
+- Repository: https://github.com/benthepythondev00/tarifaoficio-skill
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/tarifaoficio-skill/tarifaoficio
+
+## Key facts
+
+- Base URL: https://tarifa.listingrail.com. Every REST endpoint and MCP tool is free and keyless.
+- Coverage checked 2026-12-23: 50 states, 10 trades, 500 calculator pages, data updated 2026-11-28.
+- Trades: `limpieza-residencial`, `jardineria`, `pintura`, `handyman`, `lavado-a-presion`, `remocion-de-nieve`, `limpieza-airbnb`, `limpieza-oficinas`, `retiro-de-basura`, `mantenimiento-piscinas`.
+- Price: `GET /api/v1/price?state=TX&trade=limpieza-residencial&metro=Austin&quantity=3`. Optional `service_level`, `frequency`, `addons`, `profit_margin_pct` (keep 5 to 45).
+- Compare: `GET /api/v1/compare?trade=handyman&states=TX,CA,FL` returns up to 10 states.
+- Quote: `POST /api/v1/quote` with `{state, trade, language}` where `language` is `en`, `es` or `bilingual`. Processed in memory, not stored.
+- PDF: `POST /api/pdf` returns PDF bytes; the free quota is 1 watermarked PDF per browser cookie. Return `next_step.pdf_quote_builder_url` from the quote response instead.
+- MCP tools: `list_trades_and_states`, `calculate_trade_price`, `generate_bilingual_quote_draft`, `compare_state_rates`.
+- Plans checked live 2026-12-23: MCP tools `$0`, 1 free watermarked PDF, Pro `$19/mo` or `$149/yr`, 0% invoice fee on Zelle, Venmo and Cash App.
+- Traps: trade slugs are Spanish (`cleaning` returns HTTP 400); unknown metro is ignored and `location_label` falls back to the state average; unknown service level, frequency or add-on IDs return HTTP 200 with no price effect; REST does not clamp `profit_margin_pct`; compare caps at 10 states.
+- Not an import or export tariff API. Estimates are advisory, not legal, tax or accounting advice. Not affiliated with BLS or BEA.
